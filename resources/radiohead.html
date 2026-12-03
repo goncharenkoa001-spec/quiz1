@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тест на инцела</title>
+<style>
+</style>
+</head>
+<body>
+<h1>Тест на фаната Radiohead</h1>
+<form id="quiz">
+<div class="question" data-index="0">
+<p>В каком году вышел альбом &quot;OK Computer&quot;?</p>
+<label><input type="radio" name="q0" value="1995"> 1995</label><br>
+<label><input type="radio" name="q0" value="1997"> 1997</label><br>
+<label><input type="radio" name="q0" value="1999"> 1999</label><br>
+</div>
+<div class="question" data-index="1">
+<p>Кто является фронтменом группы Radiohead?</p>
+<label><input type="radio" name="q1" value="Джонни Гринвуд"> Джонни Гринвуд</label><br>
+<label><input type="radio" name="q1" value="Том Йорк"> Том Йорк</label><br>
+<label><input type="radio" name="q1" value="Колин Гринвуд"> Колин Гринвуд</label><br>
+</div>
+<div class="question" data-index="2">
+<p>Какие из этих песен вошли в альбом &quot;Kid A&quot;? (Выберите все верные)</p>
+<label><input type="checkbox" name="q2" value="Everything In Its Right Place"> Everything In Its Right Place</label><br>
+<label><input type="checkbox" name="q2" value="Karma Police"> Karma Police</label><br>
+<label><input type="checkbox" name="q2" value="Idioteque"> Idioteque</label><br>
+<label><input type="checkbox" name="q2" value="Paranoid Android"> Paranoid Android</label><br>
+</div>
+<div class="question" data-index="3">
+<p>В какой песне Radiohead есть строчка &quot;For a minute there, I lost myself&quot;?</p>
+<label><input type="radio" name="q3" value="Creep"> Creep</label><br>
+<label><input type="radio" name="q3" value="No Surprises"> No Surprises</label><br>
+<label><input type="radio" name="q3" value="Karma Police"> Karma Police</label><br>
+<label><input type="radio" name="q3" value="High and Dry"> High and Dry</label><br>
+</div>
+<div class="question" data-index="4">
+<p>На каком альбоме Radiohead изображены горы на обложке?</p>
+<label><input type="radio" name="q4" value="The Bends"> The Bends</label><br>
+<label><input type="radio" name="q4" value="Kid A"> Kid A</label><br>
+<label><input type="radio" name="q4" value="Amnesiac"> Amnesiac</label><br>
+<label><input type="radio" name="q4" value="Hail to the Thief"> Hail to the Thief</label><br>
+</div>
+<div class="question" data-index="5">
+<p>Выберите участников группы Radiohead (Выберите все верные)</p>
+<label><input type="checkbox" name="q5" value="Том Йорк"> Том Йорк</label><br>
+<label><input type="checkbox" name="q5" value="Джонни Гринвуд"> Джонни Гринвуд</label><br>
+<label><input type="checkbox" name="q5" value="Дэйв Грол"> Дэйв Грол</label><br>
+<label><input type="checkbox" name="q5" value="Эд О'Брайен"> Эд О'Брайен</label><br>
+</div>
+<div class="question" data-index="6">
+<p>На каком альбоме вышла песня &quot;Pyramid Song&quot;?</p>
+<label><input type="radio" name="q6" value="OK Computer"> OK Computer</label><br>
+<label><input type="radio" name="q6" value="In Rainbows"> In Rainbows</label><br>
+<label><input type="radio" name="q6" value="Amnesiac"> Amnesiac</label><br>
+<label><input type="radio" name="q6" value="The King of Limbs"> The King of Limbs</label><br>
+</div>
+<div class="question" data-index="7">
+<p>Как называется альбом Radiohead 2016 года?</p>
+<input type="text" name="q7"><br>
+</div>
+<div class="question" data-index="8">
+<p>Как называется песня, в которой Том Йорк поет &quot;I'm a creep, I'm a weirdo&quot;?</p>
+<label><input type="radio" name="q8" value="Creep"> Creep</label><br>
+<label><input type="radio" name="q8" value="Karma Police"> Karma Police</label><br>
+<label><input type="radio" name="q8" value="No Surprises"> No Surprises</label><br>
+</div>
+<div class="question" data-index="9">
+<p>В каком году вышел альбом &quot;In Rainbows&quot;?</p>
+<input type="text" name="q9"><br>
+</div>
+<div class="question" data-index="10">
+<p>Работу делали: Гончаренко, Мирзаханов, Прокудин</p>
+<label><input type="radio" name="q10" value="Молодцы!"> Молодцы!</label><br>
+<label><input type="radio" name="q10" value="Фигня"> Фигня</label><br>
+<label><input type="radio" name="q10" value="Что такое радиохед!?"> Что такое радиохед!?</label><br>
+</div>
+<button type="button" onclick="checkAnswers()">Проверить</button>
+</form>
+<div id="result"></div>
+<script>
+const correctAnswers = [
+  { "type": "RADIO", "correct": ["1997"] },
+  { "type": "RADIO", "correct": ["Том Йорк"] },
+  { "type": "CHECKBOX", "correct": ["Everything In Its Right Place", "Idioteque"] },
+  { "type": "RADIO", "correct": ["Karma Police"] },
+  { "type": "RADIO", "correct": ["Kid A"] },
+  { "type": "CHECKBOX", "correct": ["Том Йорк", "Джонни Гринвуд", "Эд О'Брайен"] },
+  { "type": "RADIO", "correct": ["Amnesiac"] },
+  { "type": "TEXT", "correct": ["A Moon Shaped Pool"] },
+  { "type": "RADIO", "correct": ["Creep"] },
+  { "type": "TEXT", "correct": ["2007"] },
+  { "type": "RADIO", "correct": ["Молодцы!"] }
+];
+function checkAnswers() {
+  const result = document.getElementById('result');
+  let correctCount = 0;
+  for (let i = 0; i < correctAnswers.length; i++) {
+    const q = correctAnswers[i];
+    const expected = q.correct;
+    let userAnswer = [];
+    if (q.type === 'RADIO') {
+      const el = document.querySelector(`input[name=q${i}]:checked`);
+      if (el) userAnswer.push(el.value);
+    } else if (q.type === 'CHECKBOX') {
+      document.querySelectorAll(`input[name=q${i}]:checked`).forEach(el => userAnswer.push(el.value));
+    } else if (q.type === 'TEXT') {
+      const el = document.querySelector(`input[name=q${i}]`);
+      if (el && el.value.trim()) userAnswer.push(el.value.trim());
+    }
+    const ok = arraysEqual(userAnswer.sort(), expected.slice().sort());
+    if (ok) correctCount++;
+  }
+  result.textContent = `Правильных ответов: ${correctCount} из ${correctAnswers.length}`;
+  result.style.color = correctCount === correctAnswers.length ? 'green' : 'red';
+}
+function arraysEqual(a, b) {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+</script>
+</body>
+</html>
